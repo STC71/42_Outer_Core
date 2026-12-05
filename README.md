@@ -59,7 +59,7 @@ Cada proyecto está diseñado para empujar los límites del conocimiento técnic
 
 ### Submódulo Web & Database
 
-El directorio `web_database/` es un **git submodule** ([42_web_database](https://github.com/STC71/42_web_database)). Incluye **Camagru** y **Darkly**.
+El directorio `web_database/` es un **git submodule** ([42_web_database](https://github.com/STC71/42_web_database)). Incluye **Camagru**, **Darkly** y **Matcha**.
 
 ```bash
 git clone --recurse-submodules https://github.com/STC71/42_Outer_Core.git
@@ -79,6 +79,7 @@ Vista rápida del estado de cada pieza del Outer Core:
 |----------|---------|--------|
 | [Camagru](./web_database/camagru/) | Web | ✅ 125 % |
 | [Darkly](./web_database/darkly/) | Web / Sec | ✅ 125 % |
+| [Matcha](./web_database/matcha/) | Web / PostgreSQL | 🚧 En progreso |
 | [Dr. Quine](./virus/dr-quine/) | Virus | ✅ 125 % |
 | [DSLR](./artificial_intelligence/dslr/) | IA | ✅ 125 % |
 | [ft_linear_regression](./artificial_intelligence/ft_linear_regression/) | IA | ✅ 125 % |
@@ -320,6 +321,65 @@ Una aplicación web full-stack inspirada en Instagram con captura de fotos desde
 | [Web & Database](https://github.com/STC71/42_web_database) | Submódulo dominio web |
 
 [📂 Ver Proyecto](./web_database/camagru/) | [🚀 Guía Rápida](./web_database/camagru/QUICKSTART.md) | [📋 Compliance](./web_database/camagru/COMPLIANCE.md)
+
+</details>
+
+---
+
+<details open>
+<summary>🍵 <b>Matcha</b> - Aplicación de citas web</summary>
+<br>
+
+Aplicación full-stack Flask y PostgreSQL para descubrir perfiles compatibles, crear matches recíprocos y conversar en tiempo real.
+
+**Características:** perfiles y galería de fotos, sugerencias y filtros, likes/matches, notificaciones, chat, visitas, citas, mapa con consentimiento de ubicación, llamadas WebRTC y OAuth opcional con 42 Intra. Incluye selector de idioma para inglés, español, francés, alemán, portugués, italiano, ucraniano, japonés, coreano y árabe (RTL), con la localización de algunas pantallas aún en progreso.
+
+**Stack:** Python 3.12, Flask, PostgreSQL, Redis, Socket.IO y Docker Compose.
+
+**Documentación y arranque:** [README de Matcha](./web_database/matcha/README.md).
+
+### Ejecutar Matcha localmente
+
+**Requisitos previos**
+
+- Git con soporte para submódulos.
+- Docker Engine/Desktop con Docker Compose v2.
+- Puertos locales disponibles: `5000` (aplicación), `5432` (PostgreSQL), `6380` (Redis) y `8025` (MailHog).
+- Conexión a Internet para descargar imágenes de Docker y recursos externos del navegador.
+
+Desde una terminal:
+
+```bash
+git clone --recurse-submodules https://github.com/STC71/42_Outer_Core.git
+cd 42_Outer_Core/web_database/matcha
+cp .env.example .env
+```
+
+Edita `.env` localmente. Define un secreto para Flask y una contraseña local para PostgreSQL; actualiza `DATABASE_URL` con la misma contraseña y conserva el hostname `db` dentro de Compose. No publiques ni compartas el archivo `.env`.
+
+```bash
+openssl rand -hex 32
+# Copia el resultado como SECRET_KEY en .env
+```
+
+Arranca los servicios y crea los perfiles de demostración:
+
+```bash
+docker compose up --build -d
+docker compose exec app python -m scripts.seed
+```
+
+Abre <http://localhost:5000>. Los correos de verificación y recuperación se pueden consultar en <http://localhost:8025> (MailHog local de desarrollo). Las migraciones se aplican automáticamente en una base nueva; consulta el README de Matcha antes de actualizar una base existente.
+
+**OAuth de 42 Intra es opcional:** para activarlo, registra una aplicación en 42 Intra y configura `FORTYTWO_CLIENT_ID`, `FORTYTWO_CLIENT_SECRET` y `FORTYTWO_REDIRECT_URI` en `.env`; en desarrollo local el callback es `http://localhost:5000/auth/42/callback`. No se requieren credenciales OAuth para registro, login y uso local normal.
+
+Para acceso desde otros equipos de una red local, configura `APP_URL` y el callback OAuth con la dirección accesible del equipo anfitrión, permite el puerto de la aplicación en el firewall y sigue la documentación de Matcha. WebRTC entre redes restrictivas puede requerir un servidor TURN; el STUN de ejemplo no garantiza conectividad universal. No expongas directamente los servicios de desarrollo a Internet.
+
+Comprobaciones automatizadas:
+
+```bash
+docker compose run --rm --no-deps app python -m unittest discover -s tests -v
+```
 
 </details>
 
