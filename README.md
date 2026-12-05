@@ -332,7 +332,7 @@ Una aplicación web full-stack inspirada en Instagram con captura de fotos desde
 
 Aplicación full-stack Flask y PostgreSQL para descubrir perfiles compatibles, crear matches recíprocos y conversar en tiempo real.
 
-**Características:** perfiles y galería de fotos, sugerencias y filtros, likes/matches, notificaciones, chat, visitas, citas, mapa con consentimiento de ubicación, llamadas WebRTC y OAuth opcional con 42 Intra. Incluye selector de idioma para inglés, español, francés, alemán, portugués, italiano, ucraniano, japonés, coreano y árabe (RTL), con la localización de algunas pantallas aún en progreso.
+**Características:** perfiles y galería de fotos, sugerencias y filtros, likes/matches, notificaciones, chat, visitas, citas, mapa con consentimiento de ubicación, llamadas WebRTC y OAuth opcional con 42 Intra. Incluye selector de idioma para inglés, español, francés, alemán, portugués, italiano, ucraniano, japonés, coreano y árabe (RTL); las 228 cadenas literales de interfaz pasadas por el traductor están cubiertas en los nueve idiomas destino, aunque algunos estados JavaScript y errores dinámicos del servidor aún pueden mostrarse en inglés.
 
 **Stack:** Python 3.12, Flask, PostgreSQL, Redis, Socket.IO y Docker Compose.
 
@@ -346,6 +346,8 @@ Aplicación full-stack Flask y PostgreSQL para descubrir perfiles compatibles, c
 - Docker Engine/Desktop con Docker Compose v2.
 - Puertos locales disponibles: `5000` (aplicación), `5432` (PostgreSQL), `6380` (Redis) y `8025` (MailHog).
 - Conexión a Internet para descargar imágenes de Docker y recursos externos del navegador.
+
+Node.js/npm no son necesarios para ejecutar Matcha: Tailwind ya se entrega como CSS compilado localmente. Solo hacen falta para reconstruir los estilos tras cambiar plantillas o JavaScript; los pasos están en el [README de Matcha](./web_database/matcha/README.md#-flujo-de-desarrollo-previsto).
 
 Desde una terminal:
 
@@ -374,6 +376,8 @@ Abre <http://localhost:5000>. Los correos de verificación y recuperación se pu
 **OAuth de 42 Intra es opcional:** para activarlo, registra una aplicación en 42 Intra y configura `FORTYTWO_CLIENT_ID`, `FORTYTWO_CLIENT_SECRET` y `FORTYTWO_REDIRECT_URI` en `.env`; en desarrollo local el callback es `http://localhost:5000/auth/42/callback`. No se requieren credenciales OAuth para registro, login y uso local normal.
 
 Para acceso desde otros equipos de una red local, configura `APP_URL` y el callback OAuth con la dirección accesible del equipo anfitrión, permite el puerto de la aplicación en el firewall y sigue la documentación de Matcha. WebRTC entre redes restrictivas puede requerir un servidor TURN; el STUN de ejemplo no garantiza conectividad universal. No expongas directamente los servicios de desarrollo a Internet.
+
+Para probar audio/vídeo WebRTC entre dos dispositivos, sigue la [guía paso a paso de Matcha](./web_database/matcha/README.md#prueba-real-de-webrtc-entre-dos-dispositivos), incluida la preparación HTTPS, permisos de cámara/micrófono y diagnóstico STUN/TURN.
 
 Comprobaciones automatizadas:
 
